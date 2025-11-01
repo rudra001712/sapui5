@@ -1,0 +1,122 @@
+<mvc:View
+    controllerName="com.te.project1.controller.patientDetail"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l = "sap.ui.layout.form"
+>
+    <ObjectPageLayout id="idObjPgLyt" >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{firstName}" />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:Title text="{lastName}" />
+                </snappedHeading>
+
+                <expandedContent>
+                    <m:Text text="expanded Content" />
+                </expandedContent>
+
+                <snappedContent>
+                    <m:Text text="snapped content" />
+                </snappedContent>
+
+                <actions>
+                    <m:Button
+                        type="Emphasized"
+                        text="action Button"
+                    />
+                    <m:Button icon="sap-icon://decline" press='closeDetail' />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:HBox>
+                <m:VBox class="sapUiMediumMargin">
+                    <m:ObjectAttribute
+                        title="ID"
+                        text="{ID}"
+                    />
+                    <m:ObjectAttribute
+                        title="Name"
+                        text="{firstName}"
+                    />
+                </m:VBox>
+                <m:VBox class="sapUiMediumMargin" >
+                    <m:ObjectAttribute
+                        title="Age"
+                        text="{age}"
+                    />
+                    <m:ObjectAttribute
+                        title="Gender"
+                        text="{gender}"
+                    />
+                </m:VBox>
+                <m:VBox class="sapUiMediumMargin" >
+                    <m:ObjectAttribute
+                        title="Status"
+                        text="{status}"
+                    />
+                    <m:Text text="{ID}" />
+                </m:VBox>
+            </m:HBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection title="Basic Details" titleUppercase="false" >
+                <subSections>
+                    <ObjectPageSubSection >
+                        <blocks>
+                            <l:SimpleForm layout="ResponsiveGridLayout">
+                                <l:content>
+                                    <m:Label text="ID" />
+                                    <m:Text text="{ID}" />
+
+                                    <m:Label text="First Name" />
+                                    <m:Text text="{firstName}" />
+
+                                    <m:Label text="Last Name" />
+                                    <m:Text text="{lastName}" />
+
+                                    <m:Label text="Age" />
+                                    <m:Text text="{age}" />
+
+                                    <m:Label text="Gender" />
+                                    <m:Text text="{gender}" />
+
+                                    <m:Label text="Status" />
+                                    <m:Text text="{status}" />
+                                </l:content>
+                            </l:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <ObjectPageSection title="Department  Details" titleUppercase="false" >
+                <subSections>
+                    <ObjectPageSubSection >
+                        <blocks>
+                           <l:SimpleForm layout="ResponsiveGridLayout">
+                                <l:content>
+                                    <m:Label text="ID" />
+                                    <m:Text text="{department/ID}" />
+
+                                    <m:Label text="name" />
+                                    <m:Text text="{department/name}" />
+
+                                   
+
+                                  
+                                </l:content>
+                            </l:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

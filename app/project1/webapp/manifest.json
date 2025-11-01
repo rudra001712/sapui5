@@ -1,0 +1,171 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.te.project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.0",
+      "toolsId": "1843eb0a-7d33-433b-8418-9331ee1df1bc"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/hospital/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.140.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.te.project1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "idFcl",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.te.project1.view",
+        "async": true,
+        "viewPath": "com.te.project1.view",
+        "bypassed": {
+          "target": "notFound"
+        }
+      },
+      "routes": [
+        {
+          "name": "Routedashboard",
+          "pattern": ":?query:",
+          "target": [
+            "Targetdashboard"
+          ]
+        },
+        {
+          "name":"routePatients",
+          "pattern":"patients",
+          "target":["targetPatients"]
+        },
+        {
+          "name":"routeBeds",
+          "pattern":"beds",
+          "target":["targetBeds"]
+        },
+        {
+          "name":"routeAdmission",
+          "pattern":"admission",
+          "target":["targetAdmission"]
+        },
+        {
+          "name":"RoutePatientDetail",
+          "pattern":"patientDetail/{patientId}",
+          "target":[ "targetPatientDetail"]
+        },
+        {
+          "name":"RouteAdmissionDetail",
+          "pattern":"admissionDetail/{admissionId}",
+          "target":["targetAdmissionDetail"]
+        }
+      ],
+      "targets": {
+        "Targetdashboard": {
+          "id": "dashboard",
+          "name": "dashboard"
+        },
+        "targetPatients":{
+          "id": "patients",
+          "name": "patients",
+          "controlAggregation": "beginColumnPages"
+        },
+        "targetBeds":{
+          "id": "Beds",
+          "name": "Beds"
+        },
+        "targetAdmission":{
+          "id": "admission",
+          "name": "Admission",
+          "controlAggregation": "beginColumnPages"
+          
+        },
+        "targetPatientDetail": {
+          "id": "PatientDetail",
+          "name": "patientDetail",
+          "controlAggregation": "midColumnPages"
+        },
+        "targetAdmissionDetail":{
+          "id": "admissionDetail",
+          "name": "AdmissionDetail",
+          "controlAggregation": "midColumnPages"
+          
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.te.project1.view.App",
+      "type": "XML",
+      "id": "idFcl",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+ID;firstName;lastName;age;gender;status;department_ID
+1001;John;Doe;45;Male;Admitted;DP1001
+1002;Jane;Roe;32;Female;Under_Treatment;DP1002
+1003;Asha;K;28;Female;Discharged;DP1003
+1004;Raj;Sharma;50;Male;Admitted;DP1004
+1005;Rudra;Yadav;23;Male;Admitted;DP1004
+1006;chunnu;Doe;45;Male;Admitted;DP1004
+1007;test;Doe;45;Male;Under_Treatment;DP1001
+
+

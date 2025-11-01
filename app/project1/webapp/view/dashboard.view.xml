@@ -1,0 +1,89 @@
+<mvc:View controllerName="com.te.project1.controller.dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+
+    >
+    <Page id="page" title="HomePage">
+        <content>
+            <VBox class="sapUiSmallMargin" >
+                      <!-- KPI Tiles -->
+
+                <HBox justifyContent="SpaceAround">
+                    <GenericTile class="redTile" header="Total Patients" subheader="Currently Admitted" >
+                        <TileContent >
+                            <NumericContent  value="{dashboard>/totalActivePatient}" valueColor="Good" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile header="Available Beds" subheader="In Hospital" class="greenTile">
+                        <TileContent >
+                            <NumericContent value="{dashboard>/totalAvailableBeds}" valueColor="Critical" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile header="Admission Today" subheader="New Patient" class="yellowTile">
+                        <TileContent >
+                            <NumericContent value="{dashboard>/newAdmissionsToday}" valueColor="Neutral" />
+                        </TileContent>
+                    </GenericTile>
+
+                </HBox>
+                <HBox justifyContent="SpaceAround" fitContainer="true">
+                <!-- chart for patient by department  -->
+                <VBox width="60%" >
+                    <viz:VizFrame id='idPtByDept' uiConfig="{applicationSet:'fiori'}" vizType="column" width="100%" height="400px" vizProperties="{title:{
+                text:'Patients By Department'}}" class="sapUiSmallMargin"  >
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset data="{chart>/PatientByDepartment}">
+                        <viz.data:dimensions>
+                            <viz.data:DimensionDefinition name="Department" value="{chart>department}"/>
+                        </viz.data:dimensions>
+                        <viz.data:measures>
+                            <viz.data:MeasureDefinition name="Count" value="{chart>count}"/>
+                        </viz.data:measures>
+                          
+                         </viz.data:FlattenedDataset>
+                    </viz:dataset>
+
+                    <viz:feeds>
+                       <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Count" />
+                       <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Department" />
+                    </viz:feeds>
+
+                     <!-- Tooltip Popover -->
+                    <viz:dependents>
+                        <viz:Popover id="idPopOver"/>
+                    </viz:dependents>
+                </viz:VizFrame>
+                </VBox>
+                <VBox width="40%">
+                <!-- //piechart for beds  -->
+                <viz:VizFrame id='idPie' width="100%" height="400px" vizType="pie" uiConfig="{applicationSet:'fiori'}" class="sapUiSmallMargin" 
+                vizProperties="{title:{text: 'Beds By Status'}}">
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset data="{pieModel>/BedStatusData}">
+                            <viz.data:dimensions>
+                                <viz.data:DimensionDefinition name="Beds" value="{pieModel>status}" />
+                            </viz.data:dimensions>
+                            <viz.data:measures>
+                                <viz.data:MeasureDefinition name="BedCount" value="{pieModel>count}" />
+                            </viz.data:measures>
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+                    <viz:feeds>
+                        <viz.feeds:FeedItem uid="color" type="Dimension" values="Beds" />
+                        <viz.feeds:FeedItem uid="size" type="Measure" values="BedCount"></viz.feeds:FeedItem>
+                    </viz:feeds>
+                    <viz:dependents>
+                        <viz:Popover id='idPiePopover' />
+                    </viz:dependents>
+                </viz:VizFrame>
+                </VBox>
+            </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,6 @@
+ID,bedNo,ward,status
+B1001,B101,ICU,Free
+B1002,B102,ICU,Occupied
+B1003,B201,General,Free
+B1004,B202,General,Occupied
+B1005,B301,ICU,Maintenance

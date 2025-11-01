@@ -1,0 +1,38 @@
+<mvc:View 
+    controllerName="com.te.project1.controller.Admission"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    >
+    <Table id="idTbAdm" items="{/Admissions}" itemPress=".onAdmissionClick">  
+
+        <columns>
+            <Column >
+                <Text text="ID" />
+            </Column>
+            <Column >
+                <Text text="Patient Id" />
+            </Column>
+            <Column >
+                <Text text="Bed ID" />
+            </Column>
+            <Column >
+                <Text text="Status" />
+            </Column>
+            <Column >
+                <Text text="Admit At" />
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem type="Navigation" >
+                <cells>
+                    <Text text="{ID}" />
+                    <Text text="{patient_ID}" />
+                    <Text text="{bed_ID}" />
+                    <Text text="{status}" />
+                    <Text text="{admitAt}" />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+
+</mvc:View>

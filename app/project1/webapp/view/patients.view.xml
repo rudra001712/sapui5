@@ -1,0 +1,54 @@
+<mvc:View 
+    controllerName="com.te.project1.controller.patients"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:c="com.te.project1.control"  
+    >
+    <Page id='idPatpg' title="Patients" >
+     <headerContent>
+        <Button text="Add Patient" press="onAddPatientPress" type="Emphasized"/>
+
+        <!-- no relation with project, just practicing custom control  -->
+        <c:helloControl name="Rudra" color="green" />
+
+
+    </headerContent>
+        <content>
+            <Table id="patientTable" items="{/Patients}" mode="SingleSelectMaster" itemPress="onPatientClick" >
+            
+                <columns>
+                    <Column >
+                        <Text text="ID" />
+                    </Column>
+
+                    <Column >
+                        <Text text="FirstName" />
+                    </Column>
+
+                    <Column >
+                        <Text text="LastName" />
+                    </Column>
+
+                    <Column >
+                        <Text text="Age" />
+                    </Column>
+
+                    <Column >
+                        <Text text="Gender" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation">
+                        <cells>
+                            <Text text="{ID}" />
+                            <Text text="{firstName}" />
+                            <Text text="{lastName}" />
+                            <Text text="{age}" />
+                            <Text text="{gender}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
