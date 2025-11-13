@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/Control"],e=>{"use strict";return e.extend("com.te.project1.control.helloControl",{metadata:{properties:{name:{type:"string",defaultValue:"world"},color:{type:"string",defaultValue:"red"}}},renderer:{render(e,t){e.openStart("div",t);e.style("color",t.getColor());e.style("font-size","18px");e.openEnd();e.text("Hello"+t.getName()+"!");e.close("div")}}})});
+//# sourceMappingURL=helloControl.js.map

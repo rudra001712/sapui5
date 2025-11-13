@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller","com/te/project1/model/formatter"],(t,e)=>{"use strict";return t.extend("com.te.project1.controller.Admission",{formatter:e,onInit(){},onAdmissionClick(t){const e=t.getParameter("listItem");const o=e.getBindingContext().getPath();const n=o.match(/\((.*?)\)/)[1];this.getOwnerComponent().getRouter().navTo("RouteAdmissionDetail",{admissionId:n})}})});
+//# sourceMappingURL=Admission.controller.js.map

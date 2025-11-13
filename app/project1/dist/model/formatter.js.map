@@ -1,0 +1,1 @@
+{"version":3,"file":"formatter.js","names":["sap","ui","define","statusState","sStatus"],"sources":["formatter-dbg.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,GAAG,KACb,aAEA,MAAO,CACHC,YAAa,SAASC,GAClB,OAAOA,GACH,IAAK,OACD,MAAO,UACX,IAAK,WACD,MAAO,QACX,IAAK,cACD,MAAO,UACX,QACI,MAAO,QAEnB","ignoreList":[]}

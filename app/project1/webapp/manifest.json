@@ -24,6 +24,20 @@
           "odataVersion": "4.0"
         }
       }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "SemanticObjectHospital-display": {
+          "semanticObject": "SemanticObjectHospital",
+          "action": "display",
+          "title": "{{SemanticObjectHospital-display.flpTitle}}",
+          "subTitle": "{{SemanticObjectHospital-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
   "sap.ui": {
@@ -103,29 +117,39 @@
           ]
         },
         {
-          "name":"routePatients",
-          "pattern":"patients",
-          "target":["targetPatients"]
+          "name": "routePatients",
+          "pattern": "patients",
+          "target": [
+            "targetPatients"
+          ]
         },
         {
-          "name":"routeBeds",
-          "pattern":"beds",
-          "target":["targetBeds"]
+          "name": "routeBeds",
+          "pattern": "beds",
+          "target": [
+            "targetBeds"
+          ]
         },
         {
-          "name":"routeAdmission",
-          "pattern":"admission",
-          "target":["targetAdmission"]
+          "name": "routeAdmission",
+          "pattern": "admission",
+          "target": [
+            "targetAdmission"
+          ]
         },
         {
-          "name":"RoutePatientDetail",
-          "pattern":"patientDetail/{patientId}",
-          "target":[ "targetPatientDetail"]
+          "name": "RoutePatientDetail",
+          "pattern": "patientDetail/{patientId}",
+          "target": [
+            "targetPatientDetail"
+          ]
         },
         {
-          "name":"RouteAdmissionDetail",
-          "pattern":"admissionDetail/{admissionId}",
-          "target":["targetAdmissionDetail"]
+          "name": "RouteAdmissionDetail",
+          "pattern": "admissionDetail/{admissionId}",
+          "target": [
+            "targetAdmissionDetail"
+          ]
         }
       ],
       "targets": {
@@ -133,31 +157,29 @@
           "id": "dashboard",
           "name": "dashboard"
         },
-        "targetPatients":{
+        "targetPatients": {
           "id": "patients",
           "name": "patients",
           "controlAggregation": "beginColumnPages"
         },
-        "targetBeds":{
+        "targetBeds": {
           "id": "Beds",
           "name": "Beds"
         },
-        "targetAdmission":{
+        "targetAdmission": {
           "id": "admission",
           "name": "Admission",
           "controlAggregation": "beginColumnPages"
-          
         },
         "targetPatientDetail": {
           "id": "PatientDetail",
           "name": "patientDetail",
           "controlAggregation": "midColumnPages"
         },
-        "targetAdmissionDetail":{
+        "targetAdmissionDetail": {
           "id": "admissionDetail",
           "name": "AdmissionDetail",
           "controlAggregation": "midColumnPages"
-          
         }
       }
     },
@@ -167,5 +189,9 @@
       "id": "idFcl",
       "async": true
     }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "hospital_backend"
   }
 }

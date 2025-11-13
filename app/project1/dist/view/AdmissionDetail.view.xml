@@ -1,0 +1,67 @@
+<mvc:View 
+    controllerName="com.te.project1.controller.AdmissionDetail"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    
+    >
+    <Page id='admissionDetail' >
+    <Toolbar >
+        <Title text="Admission Details" />
+        <ToolbarSpacer />
+        <Button icon='sap-icon://decline' press=".closeDetail" />
+    </Toolbar>
+    <content>
+        
+        <Text text="{ID}"></Text>
+        <VBox class="sapUiSmallMargin">
+            <Title text="Admission Details" class="sapUiSmallMarginBottom"/>
+            <Label text="Admission ID"/>
+            <Input id="inpFAdID" value="{ID}"/>
+
+            <Label text="Bed ID"/>
+            <Select id="bedIdSelect" items="{/Beds}">
+                <core:Item key="{ID}" text="{bedNo}" />
+            </Select>
+
+            <Label text="Admit At"/>
+            <!-- <Input id="inpFAdmitAt" value="{admitAt}"/> -->
+            <DateTimePicker id='admitAtPicker' value="{admitAt}" />
+
+            <Label text="status"/>
+            <Select id="idVhAdmissionStatus" selectedKey="{status}" >
+                <core:Item key="Active" text="Active" />
+                <core:Item key="Discharged" text="Discharged" />
+            </Select>
+
+        </VBox>
+        <VBox class="sapUiSmallMargin">
+            <Title text="Patient Details" class="sapUiSmallMarginBottom"/>
+            <Label text="First Name"/>
+            <Input id="inpFName" value="{patient/firstName}"/>
+
+            <Label text="Patient ID"/>
+            <Input id="inpFId" value="{patient/ID}"/>
+
+            <Label text="last Name"/>
+            <Input id="inpFLastName" value="{patient/lastName}"/>
+
+            <Label text="Patient Age"/>
+            <Input id="inpFAge" value="{patient/age}"/>
+
+            <Label text="Patient Status"/>
+            <!-- <Input id="inpFStatus" value="{patient/status}"/> -->
+            <Select id="PtStatusInSelect" items="{/Patients}" selectedKey="{patient/status}">
+                <core:Item key="{status}" text="{status}"  />
+            </Select>
+
+           
+
+
+            <Button text="Save" type="Emphasized" press=".onSavePatientWithAdmission" class="sapUiSmallMarginTop"/>
+        </VBox>
+        
+    </content>
+    </Page>
+
+</mvc:View>

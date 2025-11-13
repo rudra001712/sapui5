@@ -1,0 +1,18 @@
+/* Enter your custom styles here *//* Apply to your custom header */
+.myHeader {
+    height: 20px !important;
+}
+.bedRow {
+    padding: 8px 10px;
+}
+.redTile {
+    background-color: #ffe0f4;   /* red */
+    color: white;                /* text color */
+}
+.greenTile {
+    background-color: aquamarine;
+}
+
+.yellowTile {
+    background-color: rgb(247, 247, 56);
+}

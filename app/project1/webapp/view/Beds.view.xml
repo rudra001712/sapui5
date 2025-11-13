@@ -1,4 +1,5 @@
-<mvc:View
+<mvc:View 
+    xmlns:unified="sap.ui.unified"
     controllerName="com.te.project1.controller.Beds"
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc"
@@ -14,6 +15,11 @@
                 tooltip="Add"
                 press=".onOpenAddDialog"
             />
+            <unified:FileUploader
+                id='idFileUploader'
+                placeholder='Choose File'
+                fileType="xlsx,csv" 
+                change='.onUploadFile' />
         </headerContent>
         <content>
             <List items="{/Beds}">

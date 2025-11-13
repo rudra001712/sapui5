@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],e=>{"use strict";return e.extend("com.te.project1.controller.App",{onInit(){},onToggleSideNav(){const e=this.byId("sideNavigation");e.setExpanded(!e.getExpanded())},onItemSelect(e){const t=e.getParameter("item").getKey();this.getOwnerComponent().getRouter().navTo(t);const n=this.byId("sideNavigation");n.setExpanded(false)}})});
+//# sourceMappingURL=App.controller.js.map

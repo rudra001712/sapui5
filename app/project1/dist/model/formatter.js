@@ -1,0 +1,2 @@
+sap.ui.define([],()=>{"use strict";return{statusState:function(e){switch(e){case"Free":return"Success";case"Occupied":return"Error";case"Maintenance":return"Warning";default:return"Error"}}}});
+//# sourceMappingURL=formatter.js.map

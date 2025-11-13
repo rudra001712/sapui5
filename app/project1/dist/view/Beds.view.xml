@@ -1,0 +1,112 @@
+<mvc:View 
+    xmlns:unified="sap.ui.unified"
+    controllerName="com.te.project1.controller.Beds"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id='idPgBeds'
+        title="Beds"
+    >
+        <headerContent>
+            <Button
+                icon="sap-icon://add"
+                tooltip="Add"
+                press=".onOpenAddDialog"
+            />
+            <unified:FileUploader
+                id='idFileUploader'
+                placeholder='Choose File'
+                fileType="xlsx,csv" 
+                change='.onUploadFile' />
+        </headerContent>
+        <content>
+            <List items="{/Beds}">
+                <items>
+                    <CustomListItem>
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            class="bedRow"
+                            width="100%"
+                        >
+                            <Text
+                                text="{ID}"
+                                width="80px"
+                            />
+                            <Text
+                                text="{bedNo}"
+                                width="80px"
+                            />
+                            <Text
+                                text="{ward}"
+                                width="80px"
+                            />
+                            <ObjectStatus
+                                text="{status}"
+                                state="{path:'status', formatter:'.formatter.statusState'}"
+                            />
+                        </HBox>
+                    </CustomListItem>
+                </items>
+            </List>
+        </content>
+    </Page>
+
+    <!-- Add Dialog (hidden until opened via controller) -->
+    <Dialog
+        id='idDialogAddBed'
+        title="Add new Bed"
+        type="Message"
+        afterClose=".onAfterCloseDialog"
+    >
+        <VBox class="sapUiSmallMargin">
+            
+                <Label
+                    text="Bed ID"
+                    class="sapUiSmallMarginEnd"
+                    
+                />
+                <Input id="bedId" value="Bed ID" editable="false" class="sapUiSmallMarginBottom" />
+           
+
+            <Label text="Bed Number" />
+            <Input
+                id='inpBedNum'
+                value=""
+                class="sapUiSmallMarginBottom"
+            />
+
+            <Label text="Ward" />
+            <Input
+                id="inpWard"
+                value=""
+                class="sapUiSmallMarginBottom"
+            />
+
+            <Label text="Status" />
+            <Select
+                id="statusSelect"
+                items="{bedVh>/BedStatus}"
+            >
+                <core:Item
+                    key="{bedVh>key}"
+                    text="{bedVh>text}"
+                />
+            </Select>
+        </VBox>
+        <beginButton>
+            <Button
+                text="Cancel"
+                press=".onCancel"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                type="Emphasized"
+                text="Save"
+                press=".onSaveBed"
+            />
+        </endButton>
+    </Dialog>
+</mvc:View>

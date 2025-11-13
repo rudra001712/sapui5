@@ -1,0 +1,44 @@
+<mvc:View controllerName="com.te.project1.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:tnt='sap.tnt'
+    >
+    <!-- <App id="app">
+    </App> -->
+
+    <!-- for menu -->
+   
+        <tnt:ToolPage sideExpanded="false">
+            <!-- header  -->
+            <tnt:header>
+                <tnt:ToolHeader class="myHeader" >
+                    <Button icon="sap-icon://menu2" press="onToggleSideNav" width="10px"></Button>
+                </tnt:ToolHeader>
+            </tnt:header>
+            
+
+            <!-- side menu  -->
+            <tnt:sideContent>
+                <tnt:SideNavigation id="sideNavigation" expanded="false" itemSelect=".onItemSelect" >
+                    
+                    <tnt:NavigationList >
+                    
+                        <tnt:NavigationListItem key="Routedashboard" icon="sap-icon://home" text="Homepage" />
+                        <tnt:NavigationListItem key="routePatients" text="Patients" icon="sap-icon://employee" />
+                        <tnt:NavigationListItem key="routeBeds" text="Beds" icon="sap-icon://bed"></tnt:NavigationListItem>
+                        <tnt:NavigationListItem key="routeAdmission" text="Admission" icon="sap-icon://key-user-settings"></tnt:NavigationListItem>
+                    
+                    </tnt:NavigationList>
+                </tnt:SideNavigation>
+            </tnt:sideContent>
+
+            <!-- main content area -->
+            <tnt:mainContents>
+                <!-- <App id="app" /> -->
+                <f:FlexibleColumnLayout id='idFcl' />
+            </tnt:mainContents>
+        </tnt:ToolPage>
+   
+</mvc:View>

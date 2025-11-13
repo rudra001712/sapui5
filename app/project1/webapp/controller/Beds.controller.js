@@ -63,6 +63,7 @@ sap.ui.define([
                 MessageToast.show("New bed added successfully!");
                 oModel.refresh();
                 this.byId("idDialogAddBed").close();
+                
             } catch(err){
                 console.error(err);
                 MessageToast.show("Error saving bed");
@@ -70,7 +71,26 @@ sap.ui.define([
 
 
 
-        }
+        },
+
+        //upload excel 
+        // onUploadFile(oEvent){
+        //     const  file = oEvent.getParameter('files')[0]; // get the selected file
+        //     if(!file){
+        //         MessageToast.show('Please select the File');
+        //         return;
+        //     }
+        //     MessageToast.show(`file selected`);
+
+        //     //create a file reader to read the file
+        //     const fileReader = new FileReader();
+
+        //     //when file is loaded , process it
+        //     fileReader.onload= function(e){
+        //         const data = e.target.result; // get the content of file
+        //         const workBook = 
+        //     }
+        // }
         
 
     })
