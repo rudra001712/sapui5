@@ -1,3 +1,10 @@
+# app description
+this is the fashion shop app  created while learning a BTP course from UDEMY 
+here we used cap and created added annotaions
+
+
+
+
 # Getting Started
 
 Welcome to your new project.
